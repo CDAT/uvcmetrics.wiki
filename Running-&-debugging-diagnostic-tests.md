@@ -12,13 +12,11 @@ If it fails this does not provide much information. Instead run
 
 Occasionally there is enough info to troubleshoot the issue and fix it. If the info is insufficient run
 
-'ctest -R diags_test_03 -V -D Experimental'
+`ctest -R diags_test_03 -V -D Experimental`
 
 This will give lots of output.  When it completes go to
 
 'https://open.cdash.org/index.php?project=UV-CDAT&display=project'
 
-Bookmark this page. It will the `Experimental` runs and your failure should listed in the `test` column.
-Click on the the number in the red box. Next `Failed' in the red box. You go to a page that displays the graphical
-images being compared in the test. This is an interactive display and if you move the cursor left to right over the
-image it will display part of each image.  This gives you a means to compare them and see what's going on.
+Bookmark this page. It will display the `Experimental` runs and your failure should listed in the `test` column.
+Click on the the number in the red box. Next click on `Failed` in the red box. You will go to a page that displays the graphical images being compared in the test. This is an interactive display and if you move the cursor left to right over the image it will display part of each image.  This gives you a means to compare them and see what's going on.
