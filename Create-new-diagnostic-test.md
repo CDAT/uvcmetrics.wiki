@@ -1,4 +1,4 @@
-Each test is named diags_test_xx; for example xx = 10.  Each test refers to a python script such as diagtest09.py.
+Each test is named diags_test_xx; for example xx = 10.  Each test refers to a python script such as diagtest10.py.
 These scripts setup the inputs that will be executed in the DiagTest method execute.
 To create a new one, copy one that works into a new file: for example diagtest10.py. This file needs to be modified
 in order for it to execute properly.  Modify the inputs plotset, filterid, obsid, etc in such a way that  the plot set would run to completion without fatal errors. In the case of plot set 10, 
