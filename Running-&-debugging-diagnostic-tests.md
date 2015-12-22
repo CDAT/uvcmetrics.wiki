@@ -18,5 +18,5 @@ This will give lots of output.  When it completes go to
 
 'https://open.cdash.org/index.php?project=UV-CDAT&display=project'
 
-Bookmark this page. It will display the `Experimental` runs and your failure should listed in the `test` column.
+Bookmark this page. It will display the `Experimental` runs and your failure should be listed in the `test` column.
 Click on the the number in the red box. Next click on `Failed` in the red box. You will go to a page that displays the graphical images being compared in the test. This is an interactive display and if you move the cursor left to right over the image it will display part of each image.  This gives you a means to compare them and see what's going on.
