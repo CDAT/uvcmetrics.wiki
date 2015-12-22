@@ -37,7 +37,11 @@ Next change CMakeLists.txt and add the new test; it has the same form as the oth
 
 `cmake .` 
 
-in the build directory. This will pick up the new CMakeLists.txt.  Also in the build directory move to uvcdat-testdata/baselines/metrics and create a subdirectory plotset10. Move into this new directory and copy the files from 
+in the build directory. This will pick up the new CMakeLists.txt.  Also in the build directory move to 
+
+`uvcdat-testdata/baselines/metrics` 
+
+and create a subdirectory plotset10. Move into this new directory and copy the files from 
 
 `~/uvcdat-testdata/baselines/metrics/plotset10`
 
