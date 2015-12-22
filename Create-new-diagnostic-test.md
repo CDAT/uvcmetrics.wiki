@@ -5,7 +5,7 @@ in order for it to execute properly.  Modify the inputs plotset, filterid, obsid
 
 `filterid = 'f_contains', obsid = 'NCEP', etc.`
 
-In uvcdat/testing/metrics run
+For example, in uvcdat/testing/metrics run
 
 `./diagtest10.py --datadir ~/uvcmetrics_test_data/ --baseline ~/uvcdat-testdata/baselines/metrics/ --keep True
 This will create a string and execute the string; note the script should run from the command line. It would look like
