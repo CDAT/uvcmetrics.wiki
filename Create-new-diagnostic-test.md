@@ -7,12 +7,14 @@ in order for it to execute properly.  Modify the inputs plotset, filterid, obsid
 
 For example, in uvcdat/testing/metrics run
 
-`./diagtest10.py --datadir ~/uvcmetrics_test_data/ --baseline ~/uvcdat-testdata/baselines/metrics/ --keep True
+`./diagtest10.py --datadir ~/uvcmetrics_test_data/ --baseline ~/uvcdat-testdata/baselines/metrics/ --keep True`
+
 This will create a string and execute the string; note the script should run from the command line. It would look like
-diags  --outputdir /var/folders/r0/bt1s3__x5yjfntcc1_xt8qd8000696/T/tmpoOrv7K/  --model path=~/uvcmetrics_test_data/cam_output,climos=no  --obs path=~/uvcmetrics_test_data/obs_atmos,filter="f_contains('NCEP')",climos=yes  --package AMWG  --set 10  --var T --seasons ANN`
+
+`diags  --outputdir /var/folders/r0/bt1s3__x5yjfntcc1_xt8qd8000696/T/tmpoOrv7K/  --model path=~/uvcmetrics_test_data/cam_output,climos=no  --obs path=~/uvcmetrics_test_data/obs_atmos,filter="f_contains('NCEP')",climos=yes  --package AMWG  --set 10  --var T --seasons ANN`
 
 When complete it displays the temp directory where the output of the plot set is put. Without --keep, this 
-directory is deleted.  It is of the formoutput directory is 
+directory is deleted.  It is of the form output directory is 
 
 `/var/folders/r0/bt1s3__x5yjfntcc1_xt8qd8000696/T/tmpFBJhqQ/`
 
