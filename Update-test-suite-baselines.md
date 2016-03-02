@@ -9,7 +9,12 @@ ctest -R diags_test -VV -D Experimental | tee ctest_log.txt
 ```
 go to: https://open.cdash.org/index.php?project=UV-CDAT&display=project
 
-**LOOK AT THE ERRORS** (picture differences or netcdf files differences in this context)
+**LOOK AT THE ERRORS** (picture differences or netcdf files differences in this context) and make appropriate repairs to the source code.
+
+Making changes to the baseline is not done without forethought!
+At this stage it is a judgement call based only on the quality of the graphic. Simple questions should be asked.
+Does the image of the data look essentially the same? Or if the image should change does it meet expectations?
+Is it only the labels or the position of the graph that changed?
 
 **IF** you think the new baselines are better (or just some of them) run:
 ```
