@@ -41,3 +41,15 @@ optional arguments:
   -m, --move            move file into baselines, not just copy them
   -c, --confirm         confirm before touching files
 ```
+
+Then you need to push the new baselines
+```
+cd ${UVCDAT_BUILD_DIR}/uvcdat-testdata
+git checkout -b my_new_branch_name
+git commit "better baselines"
+git push
+```
+
+Go to: https://github.com/UV-CDAT/uvcdat-testdata
+Create a pull request and reference this PR in your uvcmetrics PR
+
