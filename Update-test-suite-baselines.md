@@ -2,7 +2,30 @@ Currently the test suite is ran off of UV-CDAT repo
 
 Assumptions:
 ${UVCDAT_BUILD_DIR} : directory where you run cmake/make to build uvcdat
+${UVCDAT_SOURCES_DIR} : directory where you git cloned uvcdat sources
+${UVCMETRICS_BRANCH_NAME} name of your uvcmetrics branch
 
+First of all two things need to be done
+
+ 1 Create a uvcdat branch that matches
+```
+cd ${UVCDAT_SOURCES_DIR}
+git checkout -b ${UVCMETRICS_BRANCH_NAME}
+```
+Do the following edits
+```
+vi CMake/cdat_modules/uvcmetrics_pkg.cmake
+```
+change
+```
+set(UVCMETRICS_BRANCH uvcdat-2.4.0)
+```
+to
+```
+set(UVCMETRICS_BRANCH ${UVCMETRICS_BRANCH_NAME})
+```
+
+You can now run the test suite
 ```
 cd ${UVCDAT_BUILD_DIR}
 ctest -R diags_test -VV -D Experimental | tee ctest_log.txt
@@ -45,7 +68,7 @@ optional arguments:
 Then you need to push the new baselines
 ```
 cd ${UVCDAT_BUILD_DIR}/uvcdat-testdata
-git checkout -b my_new_branch_name
+git checkout -b ${UVCMETRICS_BRANCH_NAME}
 git commit "better baselines"
 git push
 ```
