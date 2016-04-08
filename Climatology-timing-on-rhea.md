@@ -3,11 +3,17 @@
 2. run Python, make sure that I can write a file with cdms2, then quit
 
 3. Run the following on my login node.  Note that output is in Lustre, that is essential:
-time climatology.py --outfile $CSC121/tmp/painter/rhea_test_XXX.nc --infiles /lustre/atlas1/cli115/scratch/gpotter/regridded_files/*.nc --seasons ALL --multiprocessing &
+
+`time climatology.py --outfile $CSC121/tmp/painter/rhea_test_XXX.nc --infiles /lustre/atlas1/cli115/scratch/gpotter/regridded_files/*.nc --seasons ALL --multiprocessing &`
+
 4. get an interactive batch node, as follows:
-qsub -I -A cli115 -V -l nodes=1 -l walltime=1:00:00
+
+`qsub -I -A cli115 -V -l nodes=1 -l walltime=1:00:00`
+
 Also I ran
-ulimit -s unlimited
+
+`ulimit -s unlimited`
+
 because last year Charles said that it helps performance.  I don't know why, but I imagine that Python likes big stacks.
 
 5. Run the same climatology.py line as above.
