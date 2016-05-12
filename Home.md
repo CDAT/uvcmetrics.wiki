@@ -1,1 +1,1 @@
-Welcome to the uvcmetrics wiki!
+[Install uvcmetrics with conda](Install)
