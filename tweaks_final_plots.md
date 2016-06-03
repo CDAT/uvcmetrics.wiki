@@ -7,3 +7,13 @@
 |  CLDMED  |      %     | *100    |
 | TGCLDLWP |            |         |
 | TGCLDIWP |            |         |
+
+
+### Plots that need extensions
+| Variable | left extension | Right extension |
+|:--------:|:--------------:|-----------------|
+|CLDHGH|yes|yes|
+|CLDHGH|yes|yes|
+|CLDHGH|yes|yes|
+|CLDHGH|yes|yes|
+|CLDHGH|yes|yes|
