@@ -1,4 +1,4 @@
-To run the full suite of diagnostics test go into your directory used to build uvcdat.  This directory contains files such as CMakeLists.txt.  The first time, run
+To run the full suite of diagnostics test go into your directory used to build uvmetrics.  This directory contains files such as CMakeLists.txt.  The first time, run
 
 `cmake .`
 
