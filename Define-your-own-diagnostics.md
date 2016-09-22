@@ -6,7 +6,7 @@ If you want a diagnostic variable in UV-CDAT Diagnostics, but it isn't there, th
 
 * The file must look like the following:
 
-       from metrics.computation.plotspec import derived_var
+>       from metrics.computation.plotspec import derived_var
        from mymodule import myfunction, myotherfunction
        derived_variables = {
           'MYVAR':[derived_var(vid='MYVAR', inputs=['T','RELHUM'], outputs=['MYVAR'],func=myfunction )],
