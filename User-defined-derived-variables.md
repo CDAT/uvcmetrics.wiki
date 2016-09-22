@@ -23,12 +23,9 @@ on the command line. There are 2 derived variables that are relevant.
 
 `]`
            
-The order of execution is the following.
-1. if the variable is in the file, it is used and the derived variables are unused. In the above example, 
-XXX_OCN is not in the file.  Alternatively, if the user specified --vars XXX_OCEAN, then the date in the
+The metrics system has to choose a way to get the values of a variable.  In this example, it can choose among the following three options.  It always looks in a particular order, and chooses the first one which works.
+1. If the variable is in the file, it is used and the derived variable definitions are unused. In the above example, 
+XXX_OCN is not in the file.  Alternatively, if the user specified --vars XXX_OCEAN, then the data in the
 file would be used. 
-2. the first entry in the list is used. In the example XXX_OCEAN is in the file, then it is
-used with the name XXX_OCN
-3. the next entry in the list is used provided the inputs are in the file.  In the example, if 
-the file contains XXX and OCNFRAC, then they are passed to simple_vars.ocean_only, which returns
-a variable named XXX_OCN with the ocean masked.
+2. Next, the first entry in the list is used if its inputs are available. In the example XXX_OCEAN is in the file, then it is used with the name XXX_OCN.  The rest of the list is ignored.
+3. Next, the next entry in the list is used - again, provided its inputs are available.  In the example, if the file contains XXX and OCNFRAC, then they are passed to simple_vars.ocean_only, which returns a variable named XXX_OCN with the ocean masked.
