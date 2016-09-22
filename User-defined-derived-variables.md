@@ -12,9 +12,11 @@ the ocean.  There needs to be a model variable OCNFRAC, which is commonly availa
 file. Note LANDFRAC is also available for the land fraction. The user specifies --vars XXX_OCN
 on the command line. There are 2 derived variables that are relevant. 
 
-'XXX_OCN':[derived_var(vid='XXX', inputs=['XXX_OCEAN'], outputs=['XXX_OCN'], func=(lambda x: x)) ), 
-           derived_var( vid='XXX_OCN', inputs=['XXX', 'OCNFRAC'], outputs=['XXX_OCN'],
-           func=(lambda x, y: simple_vars.ocean_only(x,y) ) ) ]
+'XXX_OCN':[
+derived_var(vid='XXX', inputs=['XXX_OCEAN'], outputs=['XXX_OCN'], func=(lambda x: x)) ), 
+derived_var( vid='XXX_OCN', inputs=['XXX', 'OCNFRAC'], outputs=['XXX_OCN'],
+           func=(lambda x, y: simple_vars.ocean_only(x,y) ) ) 
+]
            
 The order of execution is the following.
 1. if the variable is in the file, it is used and the derived variables are unused. In the above example, 
