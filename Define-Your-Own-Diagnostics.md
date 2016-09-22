@@ -1,6 +1,9 @@
 If you want a diagnostic variable in UV-CDAT Diagnostics, but it isn't there, then you can define it yourself.  That means that you name it, provide a function to compute it, and so forth.   You provide the variable definition to the UV-CDAT diagnostics at runtime.  Then diagnostics can compute it from data (e.g. ACME output or obs files) and plot it, exactly as if it were an internally defined variable.  This capability has been released and lightly tested.
-Step-by-step guide
+
+### Step-by-step guide
+
 Put your definitions into a Python module, i.e. a file with a name like 'mymod.py'.  You can have more than one of them, but all must be in your PYTHONPATH.
+
 The file must look like the following:
       from metrics.computation.plotspec import derived_var
       from mymodule import myfunction, myotherfunction
