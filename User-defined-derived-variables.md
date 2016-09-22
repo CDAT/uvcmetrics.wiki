@@ -1,0 +1,27 @@
+The purpose of these derived variables is to solve simple problems that arise between models
+and observations.  The simplest example is a model file where a variable is called XXX but in an obs 
+file it's called XXX_OCN.  In this case create
+'XXX_OCN':[derived_var(vid='XXX_OCN', inputs=['XXX'], outputs=['XXX_OCN'], func=(lambda x: x))  ],
+The lambda function leaves the variable unchanged. When running diags use --vars XXX_OCN.
+
+A common but more complicated example is where a model variable may be computed globally but the obs
+variable is over the ocean only. Specifically, suppose the obs file contains the variable XXX_OCEAN
+which represents the variable over the ocean only. Also, suppose the model has the variable
+XXX which is global.  Then there needs to be a new model variable that masks out everything but
+the ocean.  There needs to be a model variable OCNFRAC, which is commonly available in the model
+file. Note LANDFRAC is also available for the land fraction. The user specifies --vars XXX_OCN
+on the command line. There are 2 derived variables that are relevant. 
+
+'XXX_OCN':[derived_var(vid='XXX', inputs=['XXX_OCEAN'], outputs=['XXX_OCN'], func=(lambda x: x)) ), 
+           derived_var( vid='XXX_OCN', inputs=['XXX', 'OCNFRAC'], outputs=['XXX_OCN'],
+           func=(lambda x, y: simple_vars.ocean_only(x,y) ) ) ]
+           
+The order of execution is the following.
+1. if the variable is in the file, it is used and the derived variables are unused. In the above example, 
+XXX_OCN is not in the file.  Alternatively, if the user specified --vars XXX_OCEAN, then the date in the
+file would be used. 
+2. the first entry in the list is used. In the example XXX_OCEAN is in the file, then it is
+used with the name XXX_OCN
+3. the next entry in the list is used provided the inputs are in the file.  In the example, if 
+the file contains XXX and OCNFRAC, then they are passed to simple_vars.ocean_only, which returns
+a variable named XXX_OCN with the ocean masked.
