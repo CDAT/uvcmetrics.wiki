@@ -10,7 +10,8 @@ The file must look like the following:
       from mymodule import myfunction, myotherfunction
       derived_variables = {
          'MYVAR':[derived_var(vid='MYVAR', inputs=['T','RELHUM'], outputs=['MYVAR'],func=myfunction )],
-         'MYOTHERVAR':[derived_var(vid='MYOTHERVAR', inputs=['MYVAR','ALBEDO'], outputs=['MYOTHERVAR'], func=myotherfunction )]
+         'MYOTHERVAR':[derived_var(vid='MYOTHERVAR', inputs=['MYVAR','ALBEDO'], outputs=['MYOTHERVAR'], 
+                       func=myotherfunction )]
          }
 
 The functions  (here named myfunction and myotherfunction) which actually compute the variable, would normally be in another Python module; i.e. another file also in your PYTHONPATH.  They can be almost anything internally.  But their input parameters should be the variables named in the derived_variables dictionary, no more and no less.  Each should have a return value which is the variable named in the derived_variables definition.
