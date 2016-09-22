@@ -9,7 +9,7 @@ The lambda function leaves the variable unchanged. When running diags use --vars
 A common but more complicated example is where a model variable may be computed globally but the obs
 variable is over the ocean only. Specifically, suppose the obs file contains the variable XXX_OCEAN
 which represents the variable over the ocean only. Also, suppose the model has the variable
-XXX which is global.  Then there needs to be a new model variable that masks out everything but
+XXX which is global.  In this example there then needs to be a new model variable that masks out everything but
 the ocean.  There needs to be a model variable OCNFRAC, which is commonly available in the model
 file. Note LANDFRAC is also available for the land fraction. The user specifies --vars XXX_OCN
 on the command line. There are 2 derived variables that are relevant. 
