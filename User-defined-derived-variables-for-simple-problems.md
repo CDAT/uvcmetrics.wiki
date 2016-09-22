@@ -1,5 +1,4 @@
-The purpose of these derived variables is to solve simple problems that arise between models
-and observations.  The simplest example is a model file where a variable is called XXX but in an obs 
+The most common purpose of these derived variables is to solve simple problems where models and observations have trivial differences.  For example you can use this feature for renaming variables, applying masks, adding two variables to get another, etc..  The simplest example is a model file where a variable is called XXX but in an obs 
 file it's called XXX_OCN.  In this case create
 
 `'XXX_OCN':[derived_var(vid='XXX_OCN', inputs=['XXX'], outputs=['XXX_OCN'], func=(lambda x: x))  ],`
