@@ -1,7 +1,9 @@
 The purpose of these derived variables is to solve simple problems that arise between models
 and observations.  The simplest example is a model file where a variable is called XXX but in an obs 
 file it's called XXX_OCN.  In this case create
-'XXX_OCN':[derived_var(vid='XXX_OCN', inputs=['XXX'], outputs=['XXX_OCN'], func=(lambda x: x))  ],
+
+`'XXX_OCN':[derived_var(vid='XXX_OCN', inputs=['XXX'], outputs=['XXX_OCN'], func=(lambda x: x))  ],`
+
 The lambda function leaves the variable unchanged. When running diags use --vars XXX_OCN.
 
 A common but more complicated example is where a model variable may be computed globally but the obs
@@ -12,11 +14,14 @@ the ocean.  There needs to be a model variable OCNFRAC, which is commonly availa
 file. Note LANDFRAC is also available for the land fraction. The user specifies --vars XXX_OCN
 on the command line. There are 2 derived variables that are relevant. 
 
-'XXX_OCN':[
-derived_var(vid='XXX', inputs=['XXX_OCEAN'], outputs=['XXX_OCN'], func=(lambda x: x)) ), 
-derived_var( vid='XXX_OCN', inputs=['XXX', 'OCNFRAC'], outputs=['XXX_OCN'],
-           func=(lambda x, y: simple_vars.ocean_only(x,y) ) ) 
-]
+`'XXX_OCN':[`
+
+`derived_var(vid='XXX', inputs=['XXX_OCEAN'], outputs=['XXX_OCN'], func=(lambda x: x)) ), `
+
+`derived_var( vid='XXX_OCN', inputs=['XXX', 'OCNFRAC'], outputs=['XXX_OCN'],
+           func=(lambda x, y: simple_vars.ocean_only(x,y) ) ) `
+
+`]`
            
 The order of execution is the following.
 1. if the variable is in the file, it is used and the derived variables are unused. In the above example, 
