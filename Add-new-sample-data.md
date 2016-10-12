@@ -2,11 +2,8 @@ Adding new sample data comes with a warning. If it is too large there will be a 
 
 `/var/www/cdat/sample_data/uvcmetrics`
 
-Run 
+Get a list of hash tags and file names by running 
 
 `md5sum newdir/* `
 
-to get a list of identifiers and file names. Cut and paste this into md5s.txt.
-add their md5sum in git/uvcmetrics test/data/md5s.txt
-
-md5sum obs_data_5.6/ERS_SON_climo.nc
+Cut and paste this into `uvcmetrics/test/data/md5s.txt`. Then push the branch. On the next merge into master the changes will get included.
