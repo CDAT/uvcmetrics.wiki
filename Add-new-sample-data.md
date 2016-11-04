@@ -2,7 +2,7 @@ Adding new sample data comes with a warning. If it is too large there will be a 
 
 `/var/www/cdat/sample_data/uvcmetrics`
 
-Get a list of hashs and file names by running 
+Note it might be a different directory depending on the version of uvcmetrics. Get a list of hashs and file names by running 
 
 `md5sum newdir/* `
 
